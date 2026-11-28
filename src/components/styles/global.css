@@ -1,0 +1,185 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --background: #202020;
+  --shaded: #10101090;
+  --primary: #1b2cc1;
+  --secondary: #7692ff;
+  --secondary-semi: #7692ff80;
+  --tertiary: #abd2fa;
+  --text: #ffffff;
+}
+
+html,
+body,
+#root {
+  padding: 0;
+  margin: 0;
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: "Inter Tight", sans-serif;
+  font-optical-sizing: auto;
+  font-size: 16px;
+  font-style: normal;
+  color: var(--text);
+  text-shadow: 1px 1px var(--shaded);
+  background: url("../../assets/background.svg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+button {
+  color: var(--text);
+  background-color: var(--secondary);
+  border: 2px solid var(--primary);
+  border-radius: 10px;
+  padding: 0.5rem;
+  font-size: 1rem;
+  box-shadow: 0px 0px 15px var(--secondary);
+  transition: 0.15s;
+  font-weight: bold;
+
+  &:hover {
+    cursor: pointer;
+    color: var(--primary);
+    transform: scale(1.01);
+  }
+}
+
+a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+input {
+  width: 100%;
+  outline: none;
+  font-size: 1rem;
+  background-color: var(--shaded);
+  color: var(--text);
+  font-family: "Inter Tight";
+  padding: 1rem;
+  border: 2px solid var(--text);
+  border-radius: 10px;
+  transition: 0.15s ease-in;
+
+  &:hover,
+  &:focus {
+    border: 2px solid var(--primary);
+    box-shadow: 0px 0px 15px var(--secondary);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 0rem;
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: transparent;
+}
+
+select,
+select::picker(select) {
+  appearance: base-select;
+}
+
+/* Matches the inputs: same padding, border, radius and hover glow. color-scheme keeps the native fallback (browsers
+   without appearance: base-select) dark too. */
+select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 12rem;
+  padding: 1rem;
+  border: 2px solid var(--text);
+  border-radius: 10px;
+  background-color: var(--shaded);
+  color: var(--text);
+  color-scheme: dark;
+  font-size: 1rem;
+  font-family: "Inter Tight", sans-serif;
+  cursor: pointer;
+  outline: none;
+  transition: 0.15s ease-in;
+
+  &:hover,
+  &:focus-visible,
+  &:open {
+    border-color: var(--primary);
+    box-shadow: 0px 0px 15px var(--secondary);
+  }
+}
+
+/* In a form column, fill the width like the inputs do. */
+form select {
+  width: 100%;
+}
+
+select::picker-icon {
+  color: var(--text);
+  transition: transform 0.2s ease;
+}
+
+select:open::picker-icon {
+  transform: rotate(180deg);
+}
+
+select::picker(select) {
+  margin-top: 0.25rem;
+  padding: 0.5rem;
+  max-height: 20rem;
+  overflow-y: auto;
+  background-color: var(--background);
+  color: var(--text);
+  border: 2px solid var(--primary);
+  border-radius: 10px;
+  box-shadow: 0 4px 12px var(--shaded);
+}
+
+select option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 5px;
+  color: var(--text);
+  background-color: transparent;
+  cursor: pointer;
+}
+
+select option:hover,
+select option:focus-visible {
+  background-color: var(--secondary-semi);
+  outline: none;
+}
+
+select option:checked {
+  background-color: var(--secondary);
+  font-weight: bold;
+}
+
+/* The tick base-select draws before the chosen option: not needed, the highlight shows it. */
+select option::checkmark {
+  display: none;
+}
+
+input[type="date"],
+input[type="datetime-local"] {
+  color-scheme: dark;
+}

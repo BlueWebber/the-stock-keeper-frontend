@@ -1,0 +1,69 @@
+nav {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 1px;
+  gap: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: 0.2s ease-in;
+  overflow: hidden;
+  font-size: 1.5rem;
+  background-color: var(--shaded);
+  backdrop-filter: blur(15px);
+  z-index: 2;
+
+  &.expanded {
+    padding-top: 5rem;
+    height: 30rem;
+    border-bottom: 2px solid var(--text);
+    box-shadow: 0px 0px 15px var(--text);
+  }
+
+  & > * {
+    padding: 1rem;
+    width: 100%;
+    text-align: center;
+    transition: 0.15s ease-in;
+
+    &.current {
+      color: var(--secondary);
+      pointer-events: none;
+      text-shadow: 0px 0px 5px var(--secondary);
+    }
+
+    &:hover {
+      background-color: var(--secondary-semi);
+      box-shadow: 0px 0px 15px var(--secondary);
+      text-shadow: 0px 0px 5px var(--text);
+    }
+  }
+}
+
+#expand-button {
+  position: absolute;
+  z-index: 3;
+  background-color: var(--shaded);
+  top: 1rem;
+  left: 1rem;
+  height: 3rem;
+  width: 3rem;
+  border-radius: 50%;
+  border: 2px solid var(--text);
+  box-shadow: 0px 0px 5px var(--secondary);
+  transition: 0.15s ease-in;
+  background-image: url("../../assets/down-arrow.png");
+  background-position: center;
+  background-size: 60%;
+  background-repeat: no-repeat;
+
+  &:hover {
+    transform: scale(1.1);
+    cursor: pointer;
+  }
+
+  &.expanded {
+    rotate: 180deg;
+  }
+}
