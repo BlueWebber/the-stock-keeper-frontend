@@ -1,6 +1,6 @@
 # The Stock Keeper (client)
 
-The web client for [The Stock Keeper](../the-stock-keeper-ddd), a backend for a small shop's records: customers and
+The web client for [The Stock Keeper](https://github.com/BlueWebber/the-stock-keeper-ddd), a backend for a small shop's records: customers and
 suppliers, products and stock, and sale and purchase invoices. Built with React 19, TypeScript and Vite, without a UI
 library.
 
