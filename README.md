@@ -1,75 +1,59 @@
-# React + TypeScript + Vite
+# The Stock Keeper (client)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The web client for [The Stock Keeper](../the-stock-keeper-ddd), a backend for a small shop's records: customers and
+suppliers, products and stock, and sale and purchase invoices. Built with React 19, TypeScript and Vite, without a UI
+library.
 
-Currently, two official plugins are available:
+## Screens
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Screen | What it does |
+|---|---|
+| **People** | Customers and suppliers, paged, with a form to add one |
+| **Stock** | Products with prices, stock on hand and last restock, with a form to add one |
+| **Invoices** | Issued invoices, paged |
+| **New invoice** | A sale or purchase draft, kept in the browser until it's issued |
 
-## React Compiler
+## How it talks to the API
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Errors are values, and the wording is the client's.** The backend answers every client error in one shape: error
+codes per field (`lines.2.product`) and page-level codes, with parameters but no sentences. The client:
 
-## Expanding the ESLint configuration
+- returns results from its API calls instead of throwing (`api/client.ts`);
+- reads the error shape once (`api/problem.ts`): the errors at a path, the errors under a prefix, and the page-level
+  errors, including field errors no form shows, so none get lost;
+- turns codes into wording in one place (`api/messages.ts`). An unknown code is shown as is, so a new backend rule is
+  never silent.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Forms don't duplicate the server's rules: they send what was typed and show the server's answer under each field.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+**The invoice draft handles the server's concurrency checks:**
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- each line carries the version of its product, and the draft carries the last invoice number it saw;
+- if another tab or user got there first, the server answers 409. The draft offers **Refresh (keeps your lines)** and
+  flags the products that changed;
+- errors appear on the line they're about;
+- selling more than is in stock is allowed (overselling is legitimate) and shown as a warning;
+- totals are labelled an estimate: the server computes the real ones when it issues the invoice.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+**One origin in development.** Vite proxies `/api` to the backend, so the browser needs no CORS policy and can read
+the response's `Date` header. When the server refuses an invoice dated in the future, the client compares the server's
+clock with its own to tell "your clock is off" apart from a typo.
+
+## Running it
+
+Start the backend first (see its README); the proxy expects it on `http://localhost:5199`.
 
 ```
+npm install
+npm run dev
+```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Layout
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```
+src/
+  api/          client.ts (fetch → results), problem.ts (the error shape), messages.ts (code → wording),
+                useList.ts (paged lists), types.ts
+  components/   people/, stock/, invoices/ (list and draft), shared table, cells, field errors, navigation
+  config.ts     the API's base path and page size
 ```
